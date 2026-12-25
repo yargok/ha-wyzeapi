@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 
 from custom_components.wyzeapi import sensor as sensor_module
-from custom_components.wyzeapi.const import CONF_CLIENT, DOMAIN
+from custom_components.wyzeapi.const import CONF_CLIENT, DOMAIN, HUB_SENSORS
 from custom_components.wyzeapi.sensor import WyzeCameraBatterySensor
 
 
@@ -36,11 +36,17 @@ async def _setup_with_cameras(cameras: list[SimpleNamespace]) -> list:
         switch_usage_service=_service(get_switches=AsyncMock(return_value=[])),
         irrigation_service=_service(get_irrigations=AsyncMock(return_value=[])),
         air_purifier_service=_service(get_air_purifiers=AsyncMock(return_value=[])),
-        sensor_service=_service(get_sensors=AsyncMock(return_value=[])),
     )
     config_entry = SimpleNamespace(entry_id="entry-id")
     hass = SimpleNamespace(
-        data={DOMAIN: {config_entry.entry_id: {CONF_CLIENT: client}}}
+        data={
+            DOMAIN: {
+                config_entry.entry_id: {
+                    CONF_CLIENT: client,
+                    HUB_SENSORS: SimpleNamespace(data={}),
+                }
+            }
+        }
     )
     async_add_entities = Mock()
 
