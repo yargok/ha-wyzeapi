@@ -15,7 +15,11 @@ from wyzeapy.types import Device
 from custom_components.wyzeapi import binary_sensor
 from custom_components.wyzeapi.const import DOMAIN, HUB_SENSORS
 from custom_components.wyzeapi.hub_sensors import WyzeHubSensorCoordinator
-from custom_components.wyzeapi.sensor import WyzeHumiditySensor, WyzeTemperatureSensor
+from custom_components.wyzeapi.sensor import (
+    WyzeHubSensorBattery,
+    WyzeHumiditySensor,
+    WyzeTemperatureSensor,
+)
 
 
 def _raw(product_type: str, mac: str = "AA", conn_state: int = 1, **params) -> dict:
@@ -70,6 +74,17 @@ def test_temperature_and_humidity() -> None:
     sensor = coordinator.data["AA"]
     assert WyzeTemperatureSensor(coordinator, sensor).native_value == 64.5
     assert WyzeHumiditySensor(coordinator, sensor).native_value == 41
+
+
+@pytest.mark.parametrize(
+    ("params", "expected"),
+    [({"voltage": 39}, 39), ({"voltage": 107}, 100), ({"voltage": 0}, 0), ({}, None)],
+)
+def test_battery(params, expected) -> None:
+    coordinator = _coordinator(_raw("ContactSensor", **params))
+    entity = WyzeHubSensorBattery(coordinator, coordinator.data["AA"])
+    assert entity.native_value == expected
+    assert entity.unique_id == "AA-battery"
 
 
 def test_availability() -> None:

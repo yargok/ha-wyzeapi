@@ -4,7 +4,7 @@ The first release of this fork, based on [0.1.44](https://github.com/SecKatie/ha
 
 ## What's changed
 
-- Adds Wyze Sense Hub door, motion and leak sensors, and climate sensors (temperature and humidity). They are updated every 30 seconds with one request for all of them. Based on SecKatie/ha-wyzeapi#929 by crazytimmy.
+- Adds Wyze Sense Hub door, motion and leak sensors, and climate sensors (temperature and humidity), with their battery levels. They are updated every 30 seconds with one request for all of them. Based on SecKatie/ha-wyzeapi#929 by crazytimmy.
 - The Home Monitoring panel can be armed without a code. Home Assistant used to reject the action, because the panel didn't say that Wyze doesn't use one.
 - The panel shows arming until Wyze confirms, instead of disarmed or already armed.
 - The panel shows unknown instead of disarmed until Wyze first reports a state, and unavailable after three failed updates in a row.

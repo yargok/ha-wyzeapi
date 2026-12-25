@@ -127,6 +127,7 @@ async def async_setup_entry(
         HUB_SENSORS
     ]
     for hub_sensor in hub_sensors.data.values():
+        sensors.append(WyzeHubSensorBattery(hub_sensors, hub_sensor))
         if hub_sensor.type is DeviceTypes.TEMPERATURE_HUMIDITY:
             sensors.append(WyzeTemperatureSensor(hub_sensors, hub_sensor))
             sensors.append(WyzeHumiditySensor(hub_sensors, hub_sensor))
@@ -826,3 +827,25 @@ class WyzeHumiditySensor(WyzeHubSensorEntity, SensorEntity):
     def native_value(self) -> float | None:
         """Return the humidity."""
         return self._param("th_sensor_humidity")
+
+
+class WyzeHubSensorBattery(WyzeHubSensorEntity, SensorEntity):
+    """The battery level of a sensor paired with a Wyze Sense Hub."""
+
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.BATTERY
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator: WyzeHubSensorCoordinator, sensor: Sensor) -> None:
+        """Initialize the battery sensor."""
+        super().__init__(coordinator, sensor)
+        self._attr_unique_id = f"{sensor.mac}-battery"
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the battery level."""
+        # Despite its name, this is a percentage. It can be above 100.
+        value = self._param("voltage")
+        return None if value is None else min(value, 100)

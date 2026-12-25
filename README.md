@@ -18,7 +18,7 @@ SPDX-License-Identifier: Apache-2.0
 
 | | Original 0.1.44 | This fork |
 |---|---|---|
-| Door, motion and leak sensors, temperature and humidity | Not available | Available, updated every 30 seconds |
+| Door, motion and leak sensors, temperature and humidity, with battery levels | Not available | Available, updated every 30 seconds |
 | Arming from Home Assistant without a code | Rejected, unless you set a default code | Works (Wyze doesn't use a code) |
 | While the system is arming | Shows disarmed | Shows arming |
 | Before Wyze reports a state | Shows disarmed | Shows unknown |
