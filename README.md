@@ -9,6 +9,37 @@ SPDX-License-Identifier: Apache-2.0
 
 # Home Assistant - Wyze Integration
 
+> [!IMPORTANT]
+> **This is a fork of [SecKatie/ha-wyzeapi](https://github.com/SecKatie/ha-wyzeapi) by Katie Mulliken**, which does
+> nearly all of the work here. It adds Wyze Sense Hub sensors and fixes for the Home Monitoring alarm panel, until they
+> are available in the original. If you don't need those, use the original.
+
+### What this fork changes
+
+| | Original 0.1.44 | This fork |
+|---|---|---|
+| Door, motion and leak sensors, temperature and humidity | Not available | Available, updated every 30 seconds |
+| Arming from Home Assistant without a code | Rejected, unless you set a default code | Works (Wyze doesn't use a code) |
+| While the system is arming | Shows disarmed | Shows arming |
+| Before Wyze reports a state | Shows disarmed | Shows unknown |
+
+It can't show when the alarm has been **triggered**, and sensor changes can take 30 seconds to appear. Don't rely on it as
+your only alarm; keep notifications on in the Wyze app.
+
+Versions follow the original: `0.1.44.1` is the first release of this fork based on `0.1.44`.
+
+### Credits
+
+* [SecKatie](https://github.com/SecKatie) and the contributors to [ha-wyzeapi](https://github.com/SecKatie/ha-wyzeapi)
+  and [wyzeapy](https://github.com/SecKatie/wyzeapy)
+* [crazytimmy](https://github.com/crazytimmy), who wrote the hub sensor support in
+  [SecKatie/ha-wyzeapi#929](https://github.com/SecKatie/ha-wyzeapi/pull/929) that this fork builds on
+* [jfarmer08](https://github.com/jfarmer08) and the maintainers of
+  [homebridge-wyze-smart-home](https://github.com/wyze-smart-home/homebridge-wyze-smart-home), used as the reference for
+  polling and leak sensor values
+
+## About the integration
+
 This is a custom component to allow control of various Wyze devices in Home Assistant using the unofficial API. Please
 note this mimics the Wyze app and therefore access may be cut off at anytime.
 
@@ -39,14 +70,16 @@ After you have done that if you feel like my work has been valuable to you I wel
 Home Assistant **2026.11.0 or newer**. HACS installs the Wyze library
 automatically.
 
-See [what changed in 0.1.44](RELEASE_NOTES.md) before updating.
+See [what changed in 0.1.44.1](RELEASE_NOTES.md) before updating.
 
-## Installation (HACS) - Highly Recommended
+## Installation using Marketplace (formerly HACS)
 
-1. Have HACS installed, this will allow you to easily update
-2. Add [https://github.com/SecKatie/ha-wyzeapi](https://github.com/SecKatie/ha-wyzeapi) as a custom
-   repository as Type: Integration
-3. Click install under "Wyze Bulb and Switch Api Integration" in the Integration tab
+If you have the original installed, uninstall it from the Marketplace first, but leave the integration set up in _Devices
+and services_. This fork uses the same `wyzeapi` domain, so it keeps your login, entities and automations.
+
+1. Navigate to _Marketplace_ under the _Settings_ interface
+2. Select _Add from link_ and enter `https://github.com/yargok/ha-wyzeapi`
+3. Install the integration
 4. Restart HA
 5. Navigate to _Integrations_ in the config interface.
 6. Click _ADD INTEGRATION_

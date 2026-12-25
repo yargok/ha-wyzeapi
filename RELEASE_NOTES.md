@@ -1,3 +1,15 @@
+# 0.1.44.1
+
+The first release of this fork, based on [0.1.44](https://github.com/SecKatie/ha-wyzeapi/releases/tag/v0.1.44).
+
+## What's changed
+
+- Adds Wyze Sense Hub door, motion and leak sensors, and climate sensors (temperature and humidity). They are updated every 30 seconds with one request for all of them. Based on SecKatie/ha-wyzeapi#929 by crazytimmy.
+- The Home Monitoring panel can be armed without a code. Home Assistant used to reject the action, because the panel didn't say that Wyze doesn't use one.
+- The panel shows arming until Wyze confirms, instead of disarmed or already armed.
+- The panel shows unknown instead of disarmed until Wyze first reports a state, and unavailable after three failed updates in a row.
+- An empty or unexpected reply from Wyze no longer logs a traceback, and a failed arm or disarm shows an error.
+
 # 0.1.44
 
 This release fixes camera live view after Wyze's streaming credentials expire, keeps your Wyze credentials out of debug logs, makes bulb local control recover on its own, and updates the Wyze library to 0.9.3.
